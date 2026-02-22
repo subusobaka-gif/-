@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Гарден Хаб</title>
+
+  <style>
+    :root{
+      --bg:#fbfbfa;
+      --text:#111111;
+      --muted:#666666;
+      --line:#e7e7e4;
+      --accent:#1f7a4a;
+      --card:#ffffff;
+      --shadow: 0 18px 50px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(900px 500px at 20% 10%, rgba(31,122,74,.10), transparent 60%),
+                  radial-gradient(900px 500px at 85% 30%, rgba(31,122,74,.08), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 18px;}
+
+    /* Top bar */
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 12px 14px;
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding-left: 6px;
+      font-weight: 650;
+      letter-spacing:.2px;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(31,122,74,.12);
+    }
+    nav{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius: 999px;
+    }
+    nav a:hover{background: rgba(0,0,0,.04); color:var(--text);}
+
+    /* Hero */
+    main{padding:64px 0 40px;}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:28px;
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex;
+      gap:10px; align-items:center;
+      font-size:13px; color:var(--muted);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      padding:10px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .kicker span{
+      width:6px; height:6px; border-radius:50%; background: var(--accent);
+      display:inline-block;
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size:48px;
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0;
+      font-size:18px;
+      line-height:1.55;
+      color:var(--muted);
+      max-width: 54ch;
+    }
+    .actions{
+      display:flex; gap:12px; align-items:center;
+      margin-top:26px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background: #fff;
+      padding:12px 16px;
+      border-radius: 999px;
+      font-size:14px;
+      cursor:pointer;
+      transition:.2s;
+      text-decoration:none;
+      color: var(--text);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .btn:hover{transform: translateY(-1px);}
+    .btn-primary{
+      border-color: rgba(31,122,74,.25);
+      background: rgba(31,122,74,.08);
+      color: var(--accent);
+    }
+    .btn-primary:hover{background: rgba(31,122,74,.12);}
+    .note{
+      font-size:13px;
+      color: var(--muted);
+    }
+
+    /* Right card */
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .img{
+      border-radius: 14px;
+      height: 260px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(31,122,74,.18), rgba(31,122,74,.02)),
+        url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80")
+        center/cover no-repeat;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding:12px;
+      background: rgba(255,255,255,.8);
+    }
+    .pill b{display:block; font-size:14px;}
+    .pill small{color:var(--muted);}
+
+    .footerline{
+      margin-top:34px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .footerline .sep{opacity:.5}
+
+    /* Sections */
+    section{scroll-margin-top: 110px;}
+    .section-title{
+      margin: 0 0 10px;
+      font-size:22px;
+      letter-spacing:-.2px;
+    }
+    .section-sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height:1.6;
+    }
+
+    /* Tabs */
+    .catalog{
+      margin-top: 70px;
+      padding-top: 6px;
+    }
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin: 12px 0 18px;
+    }
+    .tab-btn{
+      padding:10px 16px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:14px;
+      transition:.2s;
+      color: var(--muted);
+    }
+    .tab-btn:hover{transform: translateY(-1px);}
+    .tab-btn.active{
+      background:rgba(31,122,74,.08);
+      border-color:rgba(31,122,74,.30);
+      color:var(--accent);
+    }
+    .tab-content{display:none; animation:fade .25s ease-in-out;}
+    .tab-content.active{display:block;}
+    @keyframes fade{
+      from{opacity:0; transform:translateY(6px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+    }
+    .item{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background:#fff;
+      padding:16px;
+    }
+    .item h3{margin:0 0 6px; font-size:16px;}
+    .item p{margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.45;}
+    .item .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .mini{
+      padding:10px 12px;
+      font-size:13px;
+    }
+
+    /* Simple blocks */
+    .block{
+      margin-top: 70px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.75);
+      padding:18px;
+    }
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .muted{color:var(--muted);}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr;}
+      h1{font-size:40px;}
+      main{padding:40px 0 30px;}
+      header{top:10px;}
+      .two{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <span class="dot"></span>
+        <span>Гарден Хаб</span>
+      </a>
+      <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Первый экран">
+        <div>
+          <div class="kicker"><span></span> Цветы и собственно выращенные культуры</div>
+          <h1>Минимализм для сада и дома</h1>
+          <p class="sub">
+            Подборки свежих цветов, рассады и культур — аккуратно, честно и без лишнего.
+            Выбирайте то, что приживается и радует.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#catalog">Открыть каталог</a>
+            <a class="btn" href="#contacts">Написать нам</a>
+            <span class="note">Без регистрации • Быстрый заказ</span>
+          </div>
+
+          <div class="footerline">
+            <span>🌿 Локальные поставки</span><span class="sep">•</span>
+            <span>🚚 Доставка по городу</span><span class="sep">•</span>
+            <span>🪴 Советы по уходу</span>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="img" aria-label="Фото растений"></div>
+          <div class="stats">
+            <div class="pill">
+              <b>Сезонные подборки</b>
+              <small>цветы • рассада • культуры</small>
+            </div>
+            <div class="pill">
+              <b>Уход без сложностей</b>
+              <small>простые инструкции</small>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Каталог -->
+      <section id="catalog" class="catalog" aria-label="Каталог">
+        <h2 class="section-title">Каталог</h2>
+        <p class="section-sub">Выберите категорию — и откройте подборку. Можно расширить до полного магазина.</p>
+
+        <div class="tabs" role="tablist" aria-label="Категории">
+          <button class="tab-btn active" data-tab="flowers" role="tab" aria-selected="true">Цветы</button>
+          <button class="tab-btn" data-tab="plants" role="tab" aria-selected="false">Растения</button>
+          <button class="tab-btn" data-tab="design" role="tab" aria-selected="false">Дизайн аксессуары</button>
+          <button class="tab-btn" data-tab="other" role="tab" aria-selected="false">Прочее</button>
+        </div>
+
+        <div id="flowers" class="tab-content active" role="tabpanel">
+          <div class="grid">
+            <div class="item">
+              <h3>Розы</h3>
+              <p>Свежесрезанные и садовые сорта.</p>
+              <div class="row">
+                <span class="muted">от 350 ₽</span>
+                <button class="btn mini" data-item="Розы">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Тюльпаны</h3>
+              <p>Сезонные коллекции и миксы.</p>
+              <div class="row">
+                <span class="muted">от 240 ₽</span>
+                <button class="btn mini" data-item="Тюльпаны">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Пионы</h3>
+              <p>Пышные букеты, мягкий аромат.</p>
+              <div class="row">
+                <span class="muted">от 480 ₽</span>
+                <button class="btn mini" data-item="Пионы">Смотреть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="plants" class="tab-content" role="tabpanel">
+          <div class="grid">
+            <div class="item">
+              <h3>Комнатные растения</h3>
+              <p>Для дома и офиса: простые в уходе.</p>
+              <div class="row">
+                <span class="muted">от 390 ₽</span>
+                <button class="btn mini" data-item="Комнатные растения">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Садовые культуры</h3>
+              <p>Выращено в нашем хозяйстве.</p>
+              <div class="row">
+                <span class="muted">от 180 ₽</span>
+                <button class="btn mini" data-item="Садовые культуры">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Рассада</h3>
+              <p>Готова к пересадке и росту.</p>
+              <div class="row">
+                <span class="muted">от 120 ₽</span>
+                <button class="btn mini" data-item="Рассада">Смотреть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="design" class="tab-content" role="tabpanel">
+          <div class="grid">
+            <div class="item">
+              <h3>Горшки</h3>
+              <p>Нейтральные формы, матовые текстуры.</p>
+              <div class="row">
+                <span class="muted">от 290 ₽</span>
+                <button class="btn mini" data-item="Горшки">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Кашпо</h3>
+              <p>Современные линии для интерьера.</p>
+              <div class="row">
+                <span class="muted">от 420 ₽</span>
+                <button class="btn mini" data-item="Кашпо">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Декор</h3>
+              <p>Натуральные материалы, спокойные цвета.</p>
+              <div class="row">
+                <span class="muted">от 190 ₽</span>
+                <button class="btn mini" data-item="Декор">Смотреть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="other" class="tab-content" role="tabpanel">
+          <div class="grid">
+            <div class="item">
+              <h3>Удобрения</h3>
+              <p>Безопасные составы для дома и сада.</p>
+              <div class="row">
+                <span class="muted">от 150 ₽</span>
+                <button class="btn mini" data-item="Удобрения">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Инструменты</h3>
+              <p>Для ухода: секаторы, лопатки, перчатки.</p>
+              <div class="row">
+                <span class="muted">от 210 ₽</span>
+                <button class="btn mini" data-item="Инструменты">Смотреть</button>
+              </div>
+            </div>
+            <div class="item">
+              <h3>Подарочные наборы</h3>
+              <p>Готовые решения — красиво и просто.</p>
+              <div class="row">
+                <span class="muted">от 590 ₽</span>
+                <button class="btn mini" data-item="Подарочные наборы">Смотреть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Доставка -->
+      <section id="delivery" class="block" aria-label="Доставка">
+        <h2 class="section-title">Доставка</h2>
+        <p class="section-sub">Минимально и понятно: подтверждение заказа → сбор → доставка.</p>
+        <div class="two">
+          <div class="item" style="padding:14px;">
+            <h3 style="margin:0 0 6px;">По городу</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.45;">
+              Доставка в удобный интервал. Можно указать пожелания в комментарии.
+            </p>
+          </div>
+          <div class="item" style="padding:14px;">
+            <h3 style="margin:0 0 6px;">Самовывоз</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.45;">
+              Заберите заказ в точке выдачи — быстро и без ожидания.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Контакты -->
+      <section id="contacts" class="block" aria-label="Контакты">
+        <h2 class="section-title">Контакты</h2>
+        <p class="section-sub">Напишите — ответим и поможем выбрать.</p>
+        <div class="two">
+          <div class="item" style="padding:14px;">
+            <h3 style="margin:0 0 6px;">Связь</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.45;">
+              Email: hello@gardenhub.ru<br/>
+              Телефон: +7 (000) 000-00-00
+            </p>
+          </div>
+          <div class="item" style="padding:14px;">
+            <h3 style="margin:0 0 6px;">Сообщение</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.45;">
+              Нажмите кнопку — откроется черновик сообщения (можно заменить на форму).
+            </p>
+            <div class="actions" style="margin-top:12px;">
+              <a class="btn btn-primary" href="mailto:hello@gardenhub.ru?subject=Гарден%20Хаб%20—%20вопрос">Написать на email</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="height:40px;"></div>
+    </main>
+  </div>
+
+  <script>
+    // Tabs (без event-ошибки)
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-content');
+
+    function setActiveTab(tabId, clickedBtn){
+      tabPanels.forEach(p => p.classList.remove('active'));
+      tabButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+
+      const panel = document.getElementById(tabId);
+      if (panel) panel.classList.add('active');
+
+      clickedBtn.classList.add('active');
+      clickedBtn.setAttribute('aria-selected', 'true');
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab, btn));
+    });
+
+    // Клики "Смотреть"
+    document.querySelectorAll('[data-item]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-item');
+        alert(`Открыть карточку товара: ${name}\n\nДальше можем сделать: отдельную страницу товара или корзину.`);
+      });
+    });
+  </script>
+</body>
+</html>
